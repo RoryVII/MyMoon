@@ -30,6 +30,8 @@ pip install pyinstaller
 py -m PyInstaller --clean --onefile --noconsole --name "MyMoon" --icon="moon.ico" --add-data "moon.ico;." MyMoon.py
 ```
 </details>
+## Acknowledgments
+Built with assistance from Google Gemini (code, GUI polish, and app icon generation).
 
 ## Support
 If you find MyMoon useful, you can [Buy Me A Coffee on Ko-fi](https://ko-fi.com/roryvii).

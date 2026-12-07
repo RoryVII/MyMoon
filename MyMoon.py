@@ -333,13 +333,35 @@ class MonitorDimmerApp:
         timeout_spin.bind("<KeyRelease>", lambda e: self._on_settings_change())
         timeout_spin.pack(side="right")
 
-        # --- Dim Level Slider ---
+        # --- Dim Level Slider + Value Input ---
         self.dim_var = tk.IntVar(value=int(round(self.config["dim_opacity"] * 100)))
+        self.dim_entry_var = tk.StringVar(value=str(self.dim_var.get()))
+
+        dim_row = tk.Frame(container, bg=bg)
+        dim_row.pack(fill="x")
         self.dim_label = tk.Label(
-            container, text=f"Dim Darkness Level: {self.dim_var.get()}%",
+            dim_row, text="Dim Darkness Level (%):",
             fg=fg, bg=bg, font=("Segoe UI", 9, "bold")
         )
-        self.dim_label.pack(anchor="w")
+        self.dim_label.pack(side="left")
+
+        dim_spin = tk.Spinbox(
+            dim_row,
+            from_=0,
+            to=100,
+            increment=1,
+            textvariable=self.dim_entry_var,
+            command=self._on_dim_entry,
+            width=7,
+            bg="#2d2d30",
+            fg=fg,
+            buttonbackground="#3e3e42",
+            insertbackground=fg,
+            relief="flat",
+            font=("Segoe UI", 9),
+        )
+        dim_spin.bind("<KeyRelease>", lambda e: self._on_dim_entry())
+        dim_spin.pack(side="right")
 
         tk.Scale(
             container,
@@ -358,15 +380,36 @@ class MonitorDimmerApp:
             bd=0,
         ).pack(fill="x", pady=(2, 10))
 
-        # --- Fade Speed Slider ---
-        # Maps slider 1..100 to fade_step 0.01..0.20 (default 0.04 -> slider ~20)
-        default_speed_ui = max(1, min(100, int(round(self.config["fade_step"] / 0.002))))
+        # --- Fade Speed Slider + Value Input ---
+        default_speed_ui = max(5, min(100, int(round(self.config["fade_step"] / 0.002))))
         self.speed_var = tk.IntVar(value=default_speed_ui)
+        self.speed_entry_var = tk.StringVar(value=str(default_speed_ui))
+
+        speed_row = tk.Frame(container, bg=bg)
+        speed_row.pack(fill="x")
         self.speed_label = tk.Label(
-            container, text=f"Dim Speed: {self._speed_text(default_speed_ui)}",
+            speed_row, text=f"Dim Speed ({self._speed_name(default_speed_ui)}):",
             fg=fg, bg=bg, font=("Segoe UI", 9, "bold")
         )
-        self.speed_label.pack(anchor="w")
+        self.speed_label.pack(side="left")
+
+        speed_spin = tk.Spinbox(
+            speed_row,
+            from_=5,
+            to=100,
+            increment=1,
+            textvariable=self.speed_entry_var,
+            command=self._on_speed_entry,
+            width=7,
+            bg="#2d2d30",
+            fg=fg,
+            buttonbackground="#3e3e42",
+            insertbackground=fg,
+            relief="flat",
+            font=("Segoe UI", 9),
+        )
+        speed_spin.bind("<KeyRelease>", lambda e: self._on_speed_entry())
+        speed_spin.pack(side="right")
 
         tk.Scale(
             container,
@@ -417,27 +460,48 @@ class MonitorDimmerApp:
         )
         self.pause_btn.pack(fill="x")
 
-    def _speed_text(self, val):
+    def _speed_name(self, val):
         if val <= 10:
-            return f"Slow ({val}%)"
+            return "Slow"
         if val <= 30:
-            return f"Smooth ({val}%)"
+            return "Smooth"
         if val <= 70:
-            return f"Fast ({val}%)"
-        return f"Instant ({val}%)"
+            return "Fast"
+        return "Instant"
 
     def _on_dim_slide(self, val):
         pct = int(float(val))
-        self.dim_label.config(text=f"Dim Darkness Level: {pct}%")
+        self.dim_entry_var.set(str(pct))
         self.config["dim_opacity"] = pct / 100.0
         save_config(self.config)
 
+    def _on_dim_entry(self):
+        try:
+            pct = int(float(self.dim_entry_var.get()))
+            pct = max(0, min(100, pct))
+            self.dim_var.set(pct)
+            self.config["dim_opacity"] = pct / 100.0
+            save_config(self.config)
+        except ValueError:
+            pass
+
     def _on_speed_slide(self, val):
         v = int(float(val))
-        self.speed_label.config(text=f"Dim Speed: {self._speed_text(v)}")
-        # 100 = instant (1.0), lower values scale smoothly (20 -> 0.04 default)
+        self.speed_entry_var.set(str(v))
+        self.speed_label.config(text=f"Dim Speed ({self._speed_name(v)}):")
         self.config["fade_step"] = 1.0 if v >= 95 else round(v * 0.002, 4)
         save_config(self.config)
+
+    def _on_speed_entry(self):
+        try:
+            v = int(float(self.speed_entry_var.get()))
+            v = max(5, min(100, v))
+            self.speed_var.set(v)
+            self.speed_label.config(text=f"Dim Speed ({self._speed_name(v)}):")
+            self.config["fade_step"] = 1.0 if v >= 95 else round(v * 0.002, 4)
+            save_config(self.config)
+        except ValueError:
+            pass
 
     def _on_settings_change(self):
         self.config["enabled_monitors"] = [
