@@ -187,7 +187,7 @@ class MonitorDimmerApp:
 
         # Main Settings Window
         self.root = tk.Tk()
-        self.root.title("Monitor Dimmer")
+        self.root.title("Monitor Dimmer - by Rory")
         try:
             self.root.iconbitmap(resource_path("moon.ico"))
         except Exception:
@@ -252,7 +252,7 @@ class MonitorDimmerApp:
         header_row.pack(fill="x")
 
         tk.Label(
-            header_row, text="MyMoon", fg=fg, bg=bg,
+            header_row, text="MyMoon 🌙", fg=fg, bg=bg,
             font=("Segoe UI", 14, "bold")
         ).pack(side="left")
 
