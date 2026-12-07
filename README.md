@@ -34,4 +34,4 @@ py -m PyInstaller --clean --onefile --noconsole --name "MyMoon" --icon="moon.ico
 Built with assistance from Google Gemini (code, GUI polish, and app icon generation).
 
 ## Support
-If you find MyMoon useful, you can [Buy Me A Coffee on Ko-fi](https://ko-fi.com/roryvii).
+If you find MyMoon useful, you can [Buy Me A Coffee!](https://www.paypal.com/ncp/payment/VT3V6ALUF2UQA).

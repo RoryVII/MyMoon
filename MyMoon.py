@@ -258,8 +258,8 @@ class MonitorDimmerApp:
 
         tk.Button(
             header_row,
-            text="Buy Me A Coffee?",
-            command=lambda: webbrowser.open("https://ko-fi.com/roryvii"),
+            text="Buy Me A Coffee? :3",
+            command=lambda: webbrowser.open("https://www.paypal.com/ncp/payment/VT3V6ALUF2UQA"),
             bg="#3a3222",
             fg="#f5c869",
             activebackground="#4d412b",
@@ -559,7 +559,7 @@ class MonitorDimmerApp:
         self.tray_icon = pystray.Icon(
             "MyMoon",
             create_tray_icon_image(),
-            "MyMoon - Monitor Dimmer",
+            "MyMoon - By RoryVII",
             menu=pystray.Menu(
                 pystray.MenuItem("Open Settings", self.show_window, default=True),
                 pystray.MenuItem(
