@@ -187,7 +187,7 @@ class MonitorDimmerApp:
 
         # Main Settings Window
         self.root = tk.Tk()
-        self.root.title("Monitor Dimmer - by Rory")
+        self.root.title("Monitor Dimmer - by RA")
         try:
             self.root.iconbitmap(resource_path("moon.ico"))
         except Exception:
@@ -559,7 +559,7 @@ class MonitorDimmerApp:
         self.tray_icon = pystray.Icon(
             "MyMoon",
             create_tray_icon_image(),
-            "MyMoon - By RoryVII",
+            "MyMoon - By Ramzi Azar (RA)",
             menu=pystray.Menu(
                 pystray.MenuItem("Open Settings", self.show_window, default=True),
                 pystray.MenuItem(
